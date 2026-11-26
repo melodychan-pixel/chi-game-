@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《男生賈里》之〈三劍客〉── 課前互動預習平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #FDF8EE;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* 聲波動畫 */
+    @keyframes wavePulse {
+      0%, 100% { height: 10px; }
+      50% { height: 28px; }
+    }
+    .wave-bar {
+      width: 5px;
+      height: 12px;
+      border-radius: 9999px;
+      background-color: #D9383A;
+      transition: height 0.2s ease;
+    }
+    .playing .wave-bar {
+      animation: wavePulse 0.65s ease-in-out infinite;
+    }
+    .playing .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+    .playing .wave-bar:nth-child(3) { animation-delay: 0.22s; }
+    .playing .wave-bar:nth-child(4) { animation-delay: 0.34s; }
+    .playing .wave-bar:nth-child(5) { animation-delay: 0.16s; }
+    .playing .wave-bar:nth-child(6) { animation-delay: 0.28s; }
+    .playing .wave-bar:nth-child(7) { animation-delay: 0.4s; }
+    .playing .wave-bar:nth-child(8) { animation-delay: 0.12s; }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+    .animate-shake {
+      animation: gentleShake 0.35s ease-in-out;
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.97); opacity: 0.85; }
+      60% { transform: scale(1.015); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popScale 0.28s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部深海藍主橫幅 -->
+  <header class="bg-[#174568] text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-6 sm:px-6 sm:py-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="inline-block bg-[#D9383A] text-white text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full tracking-wider mb-2.5 shadow-sm">
+            小學五年級中國語文科 • 電子預習平台
+          </span>
+          <h1 class="font-serif-tc text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+            《男生賈里》之〈三劍客〉
+          </h1>
+          <p class="text-blue-100/90 text-sm sm:text-base mt-1.5">
+            完成以下三個互動任務，解鎖「三劍客」的秘密檔案！
+          </p>
+        </div>
+
+        <!-- 右側預習任務進度卡片 + 教師後台按鈕 -->
+        <div class="flex items-center gap-3 self-start md:self-center">
+          <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-3 rounded-2xl border border-white/20">
+            <div class="text-right">
+              <div class="text-xs text-blue-100 font-medium">預習任務進度</div>
+              <div id="overallProgressText" class="text-lg font-black text-[#F5C542] leading-tight">0 / 3 已完成</div>
+              <div id="subProgressText" class="text-[11px] text-blue-200 mt-0.5">已完成 0 / 14 小題</div>
+            </div>
+            <div id="compassBadge" class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-[#F5C542]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm3.94 6.06-2.12 5.66a1 1 0 0 1-.58.58l-5.66 2.12 2.12-5.66a1 1 0 0 1 .58-.58z"/>
+                <circle cx="12" cy="12" r="1.3" fill="#174568"/>
+              </svg>
+            </div>
+          </div>
+
+          <button
+            onclick="openTeacherModal()"
+            class="bg-white/10 hover:bg-white/20 active:scale-95 text-white border border-white/25 px-3.5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all flex flex-col items-center justify-center gap-1 shrink-0"
+            title="教師監察後台"
+          >
+            <span class="text-base leading-none">👩‍🏫</span>
+            <span>教師後台</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 提示訊息條（取代 alert） -->
+  <div id="toastBanner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] bg-[#174568] text-white px-5 py-3.5 rounded-2xl shadow-xl border border-white/20 flex items-center justify-between gap-3 animate-pop">
+    <div class="flex items-center gap-2.5 text-sm font-bold">
+      <span id="toastIcon">ℹ️</span>
+      <span id="toastMsg">提示訊息</span>
+    </div>
+    <button onclick="hideToast()" class="text-white/70 hover:text-white text-sm font-bold px-2">✕</button>
+  </div>
+
+  <!-- 主體容器 -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex-grow space-y-6">
+
+    <!-- 學生資料卡 -->
+    <section class="bg-white rounded-3xl shadow-sm border border-[#F3E5AB] p-5 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 shrink-0">
+          <h2 class="font-serif-tc text-lg sm:text-xl font-black text-[#174568]">📝 學生資料</h2>
+          <span class="text-xs bg-[#FDF8EE] text-[#174568] border border-[#F3E5AB] px-2.5 py-0.5 rounded-full font-bold">作答前請先填寫</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1 max-w-2xl">
+          <!-- 班別 -->
+          <div class="flex items-center gap-2 bg-[#FDF8EE] border border-[#F3E5AB] rounded-xl px-3 py-2">
+            <label for="studentClass" class="text-xs font-bold text-[#174568] shrink-0">班別</label>
+            <select id="studentClass" class="w-full bg-transparent text-sm font-bold text-slate-800 focus:outline-none">
+              <option value="">請選擇</option>
+              <option value="5A">5A 班</option>
+              <option value="5B">5B 班</option>
+              <option value="5C">5C 班</option>
+              <option value="5D">5D 班</option>
+              <option value="5E">5E 班</option>
+            </select>
+          </div>
+
+          <!-- 學號 (1-33) -->
+          <div class="flex items-center gap-2 bg-[#FDF8EE] border border-[#F3E5AB] rounded-xl px-3 py-2">
+            <label for="studentNo" class="text-xs font-bold text-[#174568] shrink-0">學號</label>
+            <select id="studentNo" class="w-full bg-transparent text-sm font-bold text-slate-800 focus:outline-none">
+              <option value="">請選擇</option>
+            </select>
+          </div>
+
+          <!-- 姓名 -->
+          <div class="flex items-center gap-2 bg-[#FDF8EE] border border-[#F3E5AB] rounded-xl px-3 py-2">
+            <label for="studentName" class="text-xs font-bold text-[#174568] shrink-0">姓名</label>
+            <input
+              id="studentName"
+              type="text"
+              placeholder="輸入中文姓名"
+              class="w-full bg-transparent text-sm font-bold text-slate-800 placeholder:text-slate-400 focus:outline-none"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 暖米黃膠囊分頁導覽列 -->
+    <nav class="bg-[#F9EFC7] p-2 rounded-2xl border border-[#F3E5AB] shadow-sm">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+        <button
+          id="tabBtn1"
+          onclick="switchTaskTab(1)"
+          class="flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base transition-all bg-[#174568] text-white shadow-sm"
+        >
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+          </svg>
+          <span>任務一：AI 神秘語音室</span>
+          <span id="navBadge1" class="hidden bg-emerald-500 text-white text-xs px-2 py-0.5 rounded-full">✓</span>
+        </button>
+
+        <button
+          id="tabBtn2"
+          onclick="switchTaskTab(2)"
+          class="flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base transition-all text-[#174568] hover:bg-white/60"
+        >
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7s2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/>
+          </svg>
+          <span>任務二：聽聲辨人與性格探秘</span>
+          <span id="navBadge2" class="hidden bg-emerald-500 text-white text-xs px-2 py-0.5 rounded-full">✓</span>
+        </button>
+
+        <button
+          id="tabBtn3"
+          onclick="switchTaskTab(3)"
+          class="flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base transition-all text-[#174568] hover:bg-white/60"
+        >
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 11.55C9.64 9.35 6.48 8 3 8v11c3.48 0 6.64 1.35 9 3.55 2.36-2.19 5.52-3.55 9-3.55V8c-3.48 0-6.64 1.35-9 3.55zM12 8c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3z"/>
+          </svg>
+          <span>任務三：故事理解大挑戰</span>
+          <span id="navBadge3" class="hidden bg-emerald-500 text-white text-xs px-2 py-0.5 rounded-full">✓</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ==================== 任務一：AI 神秘語音室 ==================== -->
+    <section id="taskSection1" class="space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-[#F3E5AB] p-6 sm:p-8">
+        <!-- 頂部關卡標籤與分數 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <span class="bg-[#F9EFC7] text-[#174568] text-xs font-black px-3 py-1 rounded-full">
+              第一關 • 共 10 分（單次作答鎖定）
+            </span>
+          </div>
+          <div class="bg-[#FDF8EE] border border-[#F3E5AB] px-4 py-1.5 rounded-2xl text-right">
+            <span class="text-xs text-slate-500 font-bold block">本關得分</span>
+            <span id="t1ScoreBadge" class="text-lg font-black text-[#174568]">0 / 10 分</span>
+          </div>
+        </div>
+
+        <!-- 神秘來電主視覺區 -->
+        <div class="flex flex-col md:flex-row items-center gap-6 md:gap-8">
+          <!-- 左側深海藍方形卡片 MYSTERY CALL -->
+          <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-[#174568] text-white flex flex-col items-center justify-center shadow-md shrink-0 relative">
+            <span class="absolute -top-2.5 -right-2.5 bg-[#D9383A] text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+              牛津腔模擬
+            </span>
+            <div class="w-16 h-16 rounded-full bg-white/15 flex items-center justify-center mb-2.5">
+              <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-black tracking-widest text-[#F5C542]">MYSTERY CALL</span>
+          </div>
+
+          <!-- 右側標題與暖米白播放器條 -->
+          <div class="flex-1 w-full text-center md:text-left">
+            <h2 class="font-serif-tc text-2xl sm:text-3xl font-black text-[#174568] mb-2">
+              神秘來電：猜猜我是誰？
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mb-5 leading-relaxed">
+              昨晚賈里的房間傳出一段低沉又標準的牛津腔英語通話！請細心聆聽語音，猜猜說話者的職業與性格吧！
+            </p>
+
+            <!-- 暖米白聲波與按鈕框 -->
+            <div class="bg-[#FDF8EE] border border-[#F3E5AB] rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div id="t1Visualizer" class="flex items-center justify-center gap-1.5 h-10 px-2">
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <button
+                  onclick="playTask1Audio()"
+                  class="bg-[#D9383A] hover:bg-red-700 active:scale-95 text-white font-bold py-3 px-6 rounded-xl shadow-sm transition-all flex items-center gap-2 text-sm sm:text-base"
+                >
+                  <span id="t1PlayIcon">▶</span>
+                  <span id="t1PlayLabel">播放神秘語音</span>
+                </button>
+
+                <button
+                  onclick="toggleT1Transcript()"
+                  class="bg-white hover:bg-slate-50 text-[#174568] border-2 border-[#174568] font-bold py-2.5 px-4 rounded-xl transition-all flex items-center gap-2 text-sm sm:text-base"
+                >
+                  <span>👁️</span>
+                  <span id="t1TranscriptBtnText">顯示英文原文提示</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 英文原文提示框 -->
+            <div id="t1TranscriptBox" class="hidden mt-4 bg-[#FDF8EE] border-l-4 border-[#174568] p-4 rounded-r-2xl text-left animate-pop">
+              <div class="text-xs font-bold text-[#174568] mb-1">錄音內容原文：</div>
+              <p class="text-base sm:text-lg font-bold text-slate-800 italic">
+                “True friendship is not about showing off; it is about helping others with sincerity and responsibility.”
+              </p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                （中文譯意：真正的友誼不在於炫耀威風，而在於真誠地幫助他人並承擔責任。）
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 任務一單次鎖定選擇題 -->
+        <div class="mt-8 pt-6 border-t border-slate-100">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-7 h-7 rounded-full bg-[#174568] text-white text-sm font-black flex items-center justify-center">1</span>
+            <h3 class="font-bold text-base sm:text-lg text-[#174568]">
+              聽完這段標準牛津腔英語來電後，你認為說話者最符合哪一位人物的氣質與身份？（10 分）
+            </h3>
+          </div>
+
+          <div id="t1OptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- JS 動態渲染 -->
+          </div>
+
+          <div id="t1Feedback" class="hidden mt-4 p-4 rounded-2xl border text-sm sm:text-base leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 任務二：聽聲辨人與性格探秘 ==================== -->
+    <section id="taskSection2" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-[#F3E5AB] p-6 sm:p-8">
+        <!-- 頂部標題與本關得分框 -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span class="inline-block bg-[#F9EFC7] text-[#174568] text-xs font-black px-3.5 py-1 rounded-full mb-2.5">
+              第二關 • 共 40 分（每段語音 10 分）
+            </span>
+            <h2 class="font-serif-tc text-2xl sm:text-3xl font-black text-[#174568] flex items-center gap-2.5">
+              <span>🎙️</span>
+              <span>聽聲辨人與性格探秘</span>
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">
+              先聆聽 4 段經典對白，選出說話的人物角色，再判斷反映的性格特點！
+            </p>
+          </div>
+
+          <div class="bg-[#FDF8EE] border border-[#F3E5AB] px-5 py-3 rounded-2xl text-center self-start sm:self-center shrink-0">
+            <div class="text-xs text-slate-500 font-bold">本關得分</div>
+            <div id="t2ScoreBadge" class="text-2xl font-black text-[#174568]">0 / 40 分</div>
+          </div>
+        </div>
+
+        <!-- 4 個水平膠囊按鈕：語音 1 ~ 語音 4 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+          <button id="clipTab0" onclick="selectAudioClip(0)" class="clip-tab py-3 px-4 rounded-2xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-[#174568] text-white shadow-sm">
+            <span>🎙️ 語音 1</span>
+            <span id="clipCheck0" class="hidden text-xs bg-emerald-500 text-white px-1.5 py-0.5 rounded-full">✓</span>
+          </button>
+          <button id="clipTab1" onclick="selectAudioClip(1)" class="clip-tab py-3 px-4 rounded-2xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-white text-[#174568] border border-slate-200 hover:border-[#174568]">
+            <span>🎙️ 語音 2</span>
+            <span id="clipCheck1" class="hidden text-xs bg-emerald-500 text-white px-1.5 py-0.5 rounded-full">✓</span>
+          </button>
+          <button id="clipTab2" onclick="selectAudioClip(2)" class="clip-tab py-3 px-4 rounded-2xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-white text-[#174568] border border-slate-200 hover:border-[#174568]">
+            <span>🎙️ 語音 3</span>
+            <span id="clipCheck2" class="hidden text-xs bg-emerald-500 text-white px-1.5 py-0.5 rounded-full">✓</span>
+          </button>
+          <button id="clipTab3" onclick="selectAudioClip(3)" class="clip-tab py-3 px-4 rounded-2xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-white text-[#174568] border border-slate-200 hover:border-[#174568]">
+            <span>🎙️ 語音 4</span>
+            <span id="clipCheck3" class="hidden text-xs bg-emerald-500 text-white px-1.5 py-0.5 rounded-full">✓</span>
+          </button>
+        </div>
+
+        <!-- 當前語音片段播放器框（暖米白底 #FDF8EE） -->
+        <div class="bg-[#FDF8EE] border border-[#F3E5AB] rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row items-center gap-5">
+            <!-- 左側深海藍圓角耳機方塊 -->
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#174568] text-white flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-10 h-10 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+              </svg>
+            </div>
+
+            <!-- 右側語氣特徵與播放控制 -->
+            <div class="flex-1 w-full text-center sm:text-left">
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
+                <span id="clipBadgeLabel" class="bg-[#F5C542] text-[#174568] text-xs font-black px-3 py-1 rounded-full">
+                  AI 語音片段 1 / 4
+                </span>
+                <span id="clipToneHint" class="text-xs sm:text-sm font-bold text-slate-600">
+                  語氣特徵：豪爽誇張、帶點愛現的英雄氣概
+                </span>
+              </div>
+
+              <h3 class="text-lg sm:text-xl font-black text-[#174568] mb-3.5">
+                請仔細聆聽這段角色對白，猜猜是誰在說話？
+              </h3>
+
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                <!-- 紅色聲波條 -->
+                <div id="t2Visualizer" class="flex items-center gap-1 h-8 px-1">
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                </div>
+
+                <button
+                  onclick="playTask2Clip()"
+                  class="bg-[#174568] hover:bg-[#10324d] active:scale-95 text-white font-bold py-2.5 px-5 rounded-xl shadow-sm transition-all flex items-center gap-2 text-sm sm:text-base"
+                >
+                  <span>🔊</span>
+                  <span id="t2PlayBtnText">播放 AI 角色語音</span>
+                </button>
+
+                <button
+                  onclick="toggleT2Subtitle()"
+                  class="bg-white hover:bg-slate-50 text-[#174568] border border-slate-300 font-bold py-2.5 px-4 rounded-xl transition-all flex items-center gap-2 text-sm sm:text-base"
+                >
+                  <span>👁️</span>
+                  <span id="t2SubBtnText">顯示對白字幕</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 對白字幕展開區 -->
+          <div id="t2SubtitleBox" class="hidden mt-4 pt-4 border-t border-[#F3E5AB] text-left animate-pop">
+            <div class="text-xs font-bold text-[#174568] mb-1">角色對白內容：</div>
+            <p id="t2SubtitleText" class="text-base sm:text-lg font-bold text-slate-800"></p>
+          </div>
+        </div>
+
+        <!-- 兩道單次鎖定子題 -->
+        <div class="mt-7 space-y-7">
+          <!-- 子題 ① 聽聲辨人（四位角色專屬卡通頭像 SVG） -->
+          <div>
+            <h4 class="font-bold text-base sm:text-lg text-[#174568] mb-3.5">
+              ① 聽聲辨人：這段語音是書中哪一位角色說的？（5 分）
+            </h4>
+            <div id="t2WhoGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- JS 動態渲染四張專屬卡通頭像卡片 -->
+            </div>
+            <div id="t2WhoFeedback" class="hidden mt-3 p-3.5 rounded-2xl border text-sm"></div>
+          </div>
+
+          <!-- 子題 ② 性格特徵透視 -->
+          <div class="pt-5 border-t border-slate-100">
+            <h4 class="font-bold text-base sm:text-lg text-[#174568] mb-3.5">
+              ② 性格特徵透視：從語氣與對白中，反映出他怎樣的性格特點？（5 分）
+            </h4>
+            <div id="t2TraitGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- JS 動態渲染 -->
+            </div>
+            <div id="t2TraitFeedback" class="hidden mt-3 p-3.5 rounded-2xl border text-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 任務三：故事理解大挑戰 ==================== -->
+    <section id="taskSection3" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-[#F3E5AB] p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span class="inline-block bg-[#F9EFC7] text-[#174568] text-xs font-black px-3.5 py-1 rounded-full mb-2">
+              第三關 • 共 50 分（每題 10 分，單次作答鎖定）
+            </span>
+            <h2 class="font-serif-tc text-2xl sm:text-3xl font-black text-[#174568]">
+              📖 故事理解大挑戰
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">
+              根據《男生賈里》之〈三劍客〉的故事情節，選出最正確的答案！
+            </p>
+          </div>
+
+          <div class="bg-[#FDF8EE] border border-[#F3E5AB] px-5 py-3 rounded-2xl text-center self-start sm:self-center shrink-0">
+            <div class="text-xs text-slate-500 font-bold">本關得分</div>
+            <div id="t3ScoreBadge" class="text-2xl font-black text-[#174568]">0 / 50 分</div>
+          </div>
+        </div>
+
+        <div id="t3QuestionsContainer" class="mt-6 space-y-6">
+          <!-- JS 動態生成 5 道題目 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 全部完成後才浮現的【課前預習成績表】生成按鍵與成績單 ==================== -->
+    <section id="reportUnlockContainer" class="hidden space-y-6">
+      <!-- 生成按鍵橫幅 -->
+      <div class="bg-gradient-to-r from-[#174568] to-[#235d8a] text-white rounded-3xl p-6 sm:p-8 shadow-lg text-center border border-white/15 animate-pop">
+        <div class="text-3xl sm:text-4xl mb-2">🎉</div>
+        <h3 class="font-serif-tc text-xl sm:text-2xl font-black mb-2">
+          你已完成所有課前預習任務！
+        </h3>
+        <p class="text-blue-100 text-sm sm:text-base mb-5">
+          請確認上方「📝 學生資料」已填妥班別、學號與姓名，然後點擊下方按鍵查看個人成績與神探稱號！
+        </p>
+        <button
+          onclick="generatePrelessonReport()"
+          class="bg-[#F5C542] hover:bg-amber-400 active:scale-95 text-[#174568] font-black text-base sm:text-lg py-3.5 px-7 rounded-2xl shadow-md transition-all inline-flex items-center gap-2.5"
+        >
+          <span>🎉 恭喜完成所有任務！點擊生成【課前預習成績表】</span>
+        </button>
+      </div>
+
+      <!-- 隱藏的【課前預習成績表】卡片 -->
+      <div id="finalReportCard" class="hidden bg-white rounded-3xl shadow-md border-2 border-[#174568] overflow-hidden animate-pop">
+        <div class="bg-[#174568] text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold text-[#F5C542] tracking-wider uppercase">PRE-LESSON ACHIEVEMENT REPORT</span>
+            <h3 class="font-serif-tc text-2xl font-black mt-0.5">《男生賈里》之〈三劍客〉課前預習成績表</h3>
+          </div>
+          <div id="cloudSyncStatusBadge" class="text-xs font-bold bg-white/15 px-3 py-1.5 rounded-full self-start sm:self-center">
+            💾 已儲存本機紀錄
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- 學生基本資訊與神探稱號評級 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-[#FDF8EE] border border-[#F3E5AB] rounded-2xl p-5">
+            <div class="md:col-span-7 space-y-1.5">
+              <div class="text-xs font-bold text-slate-500">學生資料</div>
+              <div id="reportStudentInfo" class="text-lg sm:text-xl font-black text-[#174568]">
+                5A 班 • 1 號 • 陳大文
+              </div>
+              <div id="reportTimestamp" class="text-xs text-slate-500">提交時間：2026-11-26</div>
+            </div>
+
+            <div class="md:col-span-5 flex items-center justify-between md:justify-end gap-4 pt-3 md:pt-0 border-t md:border-t-0 border-[#F3E5AB]">
+              <div class="text-left md:text-right">
+                <div class="text-xs font-bold text-slate-500">預習總成績</div>
+                <div id="reportTotalScore" class="text-3xl sm:text-4xl font-black text-[#D9383A]">100 分</div>
+              </div>
+              <div id="reportRankBadge" class="bg-[#174568] text-[#F5C542] px-4 py-2.5 rounded-2xl font-black text-base sm:text-lg shadow-sm shrink-0">
+                🏆 首席神探
+              </div>
+            </div>
+          </div>
+
+          <!-- 三大任務得分明細 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+              <div class="text-xs font-bold text-slate-500 mb-1">任務一：AI 神秘語音室</div>
+              <div id="reportT1Score" class="text-2xl font-black text-[#174568]">10 / 10 分</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+              <div class="text-xs font-bold text-slate-500 mb-1">任務二：聽聲辨人與性格探秘</div>
+              <div id="reportT2Score" class="text-2xl font-black text-[#174568]">40 / 40 分</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+              <div class="text-xs font-bold text-slate-500 mb-1">任務三：故事理解大挑戰</div>
+              <div id="reportT3Score" class="text-2xl font-black text-[#174568]">50 / 50 分</div>
+            </div>
+          </div>
+
+          <!-- 老師寄語 -->
+          <div id="reportTeacherComment" class="bg-blue-50/70 border border-blue-100 rounded-2xl p-4 text-sm sm:text-base text-[#174568] font-medium leading-relaxed">
+            🌟 評語：表現非常出色！你對「三劍客」的人物性格與故事細節瞭如指掌，期待你在課堂上分享更多精彩見解！
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="text-center text-slate-400 text-xs py-6">
+    小學五年級中國語文科 • 《男生賈里》之〈三劍客〉課前電子預習平台
+  </footer>
+
+  <!-- ==================== 教師登入彈窗（無任何密碼提示） ==================== -->
+  <div id="teacherLoginModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-[#F3E5AB] animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif-tc text-xl font-black text-[#174568]">👩‍🏫 教師後台驗證</h3>
+        <button onclick="closeTeacherLogin()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+      </div>
+      <p class="text-sm text-slate-600 mb-4">請輸入管理密碼以檢視全班預習數據。</p>
+      <input
+        id="teacherPwdInput"
+        type="password"
+        class="w-full border-2 border-slate-200 focus:border-[#174568] rounded-xl px-4 py-2.5 text-base font-bold focus:outline-none mb-3"
+        onkeydown="if(event.key==='Enter') verifyTeacherPwd()"
+      />
+      <div id="teacherPwdError" class="hidden text-xs font-bold text-[#D9383A] mb-3">密碼不正確，請重新輸入。</div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeTeacherLogin()" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">取消</button>
+        <button onclick="verifyTeacherPwd()" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#174568] text-white hover:bg-[#10324d]">確認進入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 教師即時監察後台儀表板 ==================== -->
+  <div id="teacherDashboardModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl border border-[#F3E5AB] overflow-hidden my-4">
+      <!-- 頂部深海藍列 -->
+      <div class="bg-[#174568] text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-[#F5C542] tracking-wider">TEACHER ANALYTICS DASHBOARD</span>
+          <h2 class="font-serif-tc text-xl sm:text-2xl font-black">👩‍🏫 《男生賈里》之〈三劍客〉教師即時監察後台</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="refreshTeacherData()" class="bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition-all">
+            🔄 重新整理雲端數據
+          </button>
+          <button onclick="exportRecordsCSV()" class="bg-[#F5C542] hover:bg-amber-400 text-[#174568] text-xs sm:text-sm font-black px-3.5 py-2 rounded-xl transition-all">
+            📥 匯出 CSV
+          </button>
+          <button onclick="closeTeacherDashboard()" class="bg-[#D9383A] hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition-all">
+            關閉後台
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <!-- 班別篩選與雲端狀態 -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FDF8EE] border border-[#F3E5AB] p-4 rounded-2xl">
+          <div class="flex items-center gap-3">
+            <label for="teacherClassFilter" class="text-sm font-black text-[#174568]">篩選班別：</label>
+            <select id="teacherClassFilter" onchange="renderTeacherDashboard()" class="bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-sm font-bold text-slate-800">
+              <option value="ALL">全部班別 (5A–5E)</option>
+              <option value="5A">5A 班</option>
+              <option value="5B">5B 班</option>
+              <option value="5C">5C 班</option>
+              <option value="5D">5D 班</option>
+              <option value="5E">5E 班</option>
+            </select>
+          </div>
+          <div id="teacherCloudInfo" class="text-xs font-bold text-slate-600">
+            資料來源：本機快取（尚未設定 Google 試算表網址）
+          </div>
+        </div>
+
+        <!-- 摘要統計卡片 -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-slate-500">已提交人數</div>
+            <div id="statTotalStudents" class="text-2xl sm:text-3xl font-black text-[#174568] mt-1">0 人</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-slate-500">全班平均分</div>
+            <div id="statAvgScore" class="text-2xl sm:text-3xl font-black text-[#174568] mt-1">0 分</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-slate-500">首席神探人數 (≥90分)</div>
+            <div id="statTopDetectives" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-1">0 人</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-slate-500">需跟進人數 (&lt;60分)</div>
+            <div id="statNeedHelp" class="text-2xl sm:text-3xl font-black text-[#D9383A] mt-1">0 人</div>
+          </div>
+        </div>
+
+        <!-- 10 大題目答對率分析（低於 60% 紅燈預警） -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-base sm:text-lg text-[#174568]">📊 各題答對率分析（低於 60% 自動亮起紅燈預警）</h3>
+          </div>
+          <div id="accuracyBarsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
+            <!-- JS 動態渲染 -->
+          </div>
+        </div>
+
+        <!-- 學生成績明細表 -->
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <h3 class="font-bold text-base text-[#174568]">📋 學生預習成績明細表</h3>
+            <button onclick="clearLocalRecords()" class="text-xs font-bold text-slate-400 hover:text-[#D9383A]">清除本機測試紀錄</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-[#FDF8EE] text-[#174568] border-b border-[#F3E5AB]">
+                  <th class="py-3 px-4 font-black">班別</th>
+                  <th class="py-3 px-4 font-black">學號</th>
+                  <th class="py-3 px-4 font-black">姓名</th>
+                  <th class="py-3 px-4 font-black">任務一</th>
+                  <th class="py-3 px-4 font-black">任務二</th>
+                  <th class="py-3 px-4 font-black">任務三</th>
+                  <th class="py-3 px-4 font-black">總分</th>
+                  <th class="py-3 px-4 font-black">神探評級</th>
+                  <th class="py-3 px-4 font-black">提交時間</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTableBody" class="divide-y divide-slate-100">
+                <!-- JS 動態渲染 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwxTEf8KJVK3NXd_FOt0jAHczErDMOfW2BtctgS6taphkeSwR0dyFZsoARvCrfy69V8/exec"; // 請在此雙引號內貼上你的 Google Apps Script 網頁應用程式網址 (https://script.google.com/macros/s/.../exec)
+
+    const TEACHER_PASSCODE = "1234";
+    const LOCAL_STORAGE_KEY = "jiali_three_musketeers_records_v1";
+
+    // ==================== 題庫與語音資料 ====================
+    const task1Data = {
+      question: "聽完這段標準牛津腔英語來電後，你認為說話者最符合哪一位人物的氣質與身份？",
+      options: [
+        { id: "A", text: "祁老師 ── 語調沉穩優雅、注重修養與內涵的英文老師" },
+        { id: "B", text: "魯智勝 ── 說話大嗓門、最愛在同學面前炫耀的胖子" },
+        { id: "C", text: "陳應達 ── 說話急促、凡事只會背誦公式的理科生" },
+        { id: "D", text: "賈梅 ── 溫柔愛幻想、喜歡寫詩的雙胞胎妹妹" }
+      ],
+      correctId: "A",
+      explanation: "標準流利的牛津英語與談吐修養，正是祁老師（以及賈里模仿他的男低音）最鮮明的個人標誌！"
+    };
+
+    // 四位角色專屬卡通頭像 SVG
+    const characterAvatars = {
+      jiali: `
+        <svg viewBox="0 0 80 80" class="w-14 h-14 rounded-2xl shrink-0 shadow-xs">
+          <rect width="80" height="80" rx="18" fill="#DBEAFE"/>
+          <!-- 衣領 -->
+          <path d="M18 76 C20 60, 60 60, 62 76" fill="#174568"/>
+          <path d="M32 61 L40 70 L48 61 Z" fill="#FFFFFF"/>
+          <!-- 臉龐 -->
+          <circle cx="40" cy="42" r="18" fill="#FDE6D2"/>
+          <!-- 俏皮刺蝟短髮 -->
+          <path d="M21 38 C20 22, 30 14, 40 16 C44 11, 52 13, 54 19 C60 21, 61 30, 59 38 C56 28, 48 25, 40 25 C31 25, 24 29, 21 38 Z" fill="#1E293B"/>
+          <!-- 自信眉毛與眼睛 -->
+          <path d="M30 36 Q34 33 37 36" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M43 36 Q46 33 50 36" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <circle cx="34" cy="41" r="2.3" fill="#1E293B"/>
+          <circle cx="46" cy="41" r="2.3" fill="#1E293B"/>
+          <!-- 機靈笑容 -->
+          <path d="M33 49 Q40 55 48 48" stroke="#D9383A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        </svg>`,
+      chen: `
+        <svg viewBox="0 0 80 80" class="w-14 h-14 rounded-2xl shrink-0 shadow-xs">
+          <rect width="80" height="80" rx="18" fill="#FEF3C7"/>
+          <!-- 整齊襯衫 -->
+          <path d="M18 76 C20 60, 60 60, 62 76" fill="#0F766E"/>
+          <path d="M34 60 L40 68 L46 60 Z" fill="#F8FAFC"/>
+          <!-- 臉龐 -->
+          <circle cx="40" cy="42" r="17.5" fill="#FDE6D2"/>
+          <!-- 整齊分界髮 -->
+          <path d="M22 39 C21 22, 33 16, 44 17 C54 18, 59 26, 58 39 C54 29, 46 26, 37 26 C29 26, 25 30, 22 39 Z" fill="#1E293B"/>
+          <!-- 圓框學霸眼鏡 -->
+          <circle cx="33.5" cy="41" r="5.5" fill="#FFFFFF" fill-opacity="0.45" stroke="#1E293B" stroke-width="2"/>
+          <circle cx="46.5" cy="41" r="5.5" fill="#FFFFFF" fill-opacity="0.45" stroke="#1E293B" stroke-width="2"/>
+          <line x1="39" y1="41" x2="41" y2="41" stroke="#1E293B" stroke-width="2"/>
+          <circle cx="33.5" cy="41" r="2" fill="#1E293B"/>
+          <circle cx="46.5" cy="41" r="2" fill="#1E293B"/>
+          <!-- 理性微笑 -->
+          <path d="M35 50 Q40 53 45 50" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`,
+      lu: `
+        <svg viewBox="0 0 80 80" class="w-14 h-14 rounded-2xl shrink-0 shadow-xs">
+          <rect width="80" height="80" rx="18" fill="#FEE2E2"/>
+          <!-- 運動服 -->
+          <path d="M15 76 C18 59, 62 59, 65 76" fill="#D9383A"/>
+          <!-- 圓潤臉龐 -->
+          <circle cx="40" cy="42" r="19" fill="#F7C9A9"/>
+          <!-- 精神平頭 -->
+          <path d="M22 35 C22 21, 58 21, 58 35 C54 27, 26 27, 22 35 Z" fill="#1E293B"/>
+          <!-- 濃眉大眼 -->
+          <line x1="29" y1="36" x2="36" y2="37" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="51" y1="36" x2="44" y2="37" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="33" cy="41" r="2.3" fill="#1E293B"/>
+          <circle cx="47" cy="41" r="2.3" fill="#1E293B"/>
+          <!-- 開懷大笑 -->
+          <path d="M32 48 Q40 57 48 48 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+        </svg>`,
+      qi: `
+        <svg viewBox="0 0 80 80" class="w-14 h-14 rounded-2xl shrink-0 shadow-xs">
+          <rect width="80" height="80" rx="18" fill="#E0E7FF"/>
+          <!-- 西裝與領帶 -->
+          <path d="M17 76 C19 60, 61 60, 63 76" fill="#1E293B"/>
+          <path d="M33 60 L40 73 L47 60 Z" fill="#FFFFFF"/>
+          <path d="M38.5 62 L41.5 62 L40.5 72 L39.5 72 Z" fill="#D9383A"/>
+          <!-- 臉龐 -->
+          <circle cx="40" cy="41" r="17.5" fill="#FDE6D2"/>
+          <!-- 紳士背頭 -->
+          <path d="M22 38 C21 20, 35 15, 45 16 C55 17, 59 25, 58 38 C55 27, 46 24, 38 24 C29 24, 24 28, 22 38 Z" fill="#334155"/>
+          <!-- 半框眼鏡 -->
+          <path d="M28 39 H38 V43 C38 45 28 45 28 43 Z" fill="#FFFFFF" fill-opacity="0.35" stroke="#334155" stroke-width="1.8"/>
+          <path d="M42 39 H52 V43 C52 45 42 45 42 43 Z" fill="#FFFFFF" fill-opacity="0.35" stroke="#334155" stroke-width="1.8"/>
+          <line x1="38" y1="40" x2="42" y2="40" stroke="#334155" stroke-width="1.8"/>
+          <circle cx="33" cy="41.5" r="1.9" fill="#1E293B"/>
+          <circle cx="47" cy="41.5" r="1.9" fill="#1E293B"/>
+          <!-- 溫和微笑 -->
+          <path d="M34 49 Q40 53.5 46 49" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`
+    };
+
+    const task2Clips = [
+      {
+        id: 0,
+        toneHint: "豪爽誇張、帶點愛現的英雄氣概",
+        dialogue: "「哼！男子漢大丈夫，要幹就幹驚天動地的大事！『三劍客』出馬，哪有擺不平的難題？」",
+        pitch: 1.05,
+        rate: 1.05,
+        correctChar: "jiali",
+        charExplanation: "這段充滿少年豪氣、喜歡當領袖出點子的語氣，正是鬼點子智多星「賈里」！",
+        traits: [
+          { id: "A", text: "富正義感、愛出風頭、充滿少年豪氣" },
+          { id: "B", text: "膽小怕事、遇到困難就想退縮" },
+          { id: "C", text: "沉默寡言、對班級事務漠不關心" },
+          { id: "D", text: "斤斤計較、只顧著自己的考試分數" }
+        ],
+        correctTrait: "A",
+        traitExplanation: "賈里渴望成為英雄人物，組建「三劍客」正是為了行俠仗義、展現少年豪氣。"
+      },
+      {
+        id: 1,
+        toneHint: "冷靜理智、條理分明的學霸口吻",
+        dialogue: "「等等，這件事必須先計算成功率。根據我的分析，盲目行動只會導致計畫失敗，我們需要周密的方案。」",
+        pitch: 1.15,
+        rate: 0.96,
+        correctChar: "chen",
+        charExplanation: "凡事先講求分析、計算成功率與周密方案的，正是冷靜理性的科學學霸「陳應達」！",
+        traits: [
+          { id: "A", text: "衝動魯莽、做事從不考慮後果" },
+          { id: "B", text: "聰明冷靜、凡事講求邏輯與效率" },
+          { id: "C", text: "豪爽不羈、喜歡用拳頭解決問題" },
+          { id: "D", text: "粗心大意、經常忘記重要細節" }
+        ],
+        correctTrait: "B",
+        traitExplanation: "陳應達在三劍客中擔任「軍師」，習慣用科學與邏輯思考問題。"
+      },
+      {
+        id: 2,
+        toneHint: "憨厚直爽、熱心講義氣的爽朗語調",
+        dialogue: "「哈哈，別想那麼多了！只要是兄弟的事，我魯智勝一定兩肋插刀，走，現在就去幫忙！」",
+        pitch: 0.85,
+        rate: 1.02,
+        correctChar: "lu",
+        charExplanation: "豪爽大笑、開口閉口「兩肋插刀」講義氣的，正是憨厚直爽的「魯智勝」！",
+        traits: [
+          { id: "A", text: "工於心計、凡事都要計算個人利益" },
+          { id: "B", text: "多愁善感、容易因為小事而落淚" },
+          { id: "C", text: "單純憨厚、重情重義、行動力強" },
+          { id: "D", text: "嚴肅拘謹、說話一板一眼" }
+        ],
+        correctTrait: "C",
+        traitExplanation: "魯智勝雖然有時愛賣弄，但對朋友極為真誠，願意為兄弟兩肋插刀。"
+      },
+      {
+        id: 3,
+        toneHint: "溫和幽默、循循善誘的師長語氣",
+        dialogue: "「年輕人有闖勁是好事，但真正的『劍客』精神，不在於表面威風，而在於懂得為他人著想與承擔責任。」",
+        pitch: 0.8,
+        rate: 0.88,
+        correctChar: "qi",
+        charExplanation: "語調沉穩溫和、點破「劍客精神」真諦的，正是開明有智慧的「祁老師」！",
+        traits: [
+          { id: "A", text: "嚴厲刻板、只會用訓斥管教學生" },
+          { id: "B", text: "開明智慧、善於引導學生思考" },
+          { id: "C", text: "幼稚好勝、喜歡跟學生爭高下" },
+          { id: "D", text: "敷衍塞責、對學生的成長不聞不問" }
+        ],
+        correctTrait: "B",
+        traitExplanation: "祁老師沒有直接否定孩子們的「三劍客」遊戲，而是引導他們領悟責任與助人的真義。"
+      }
+    ];
+
+    const characterMeta = [
+      { id: "jiali", name: "賈里", tag: "鬼點子智多星" },
+      { id: "chen", name: "陳應達", tag: "冷靜科學學霸" },
+      { id: "lu", name: "魯智勝", tag: "講義氣大塊頭" },
+      { id: "qi", name: "祁老師", tag: "英式氣度名師" }
+    ];
+
+    const task3Questions = [
+      {
+        id: "q1",
+        question: "賈里、陳應達和魯智勝三人組成「三劍客」的初衷是什麼？",
+        options: [
+          { id: "A", text: "為了在考試中互相抄襲答案，提高全組平均分" },
+          { id: "B", text: "受名著《三劍客》啟發，渴望行俠仗義、做一番轟轟烈烈的大事" },
+          { id: "C", text: "為了組成學校籃球隊，參加校際比賽奪取冠軍" },
+          { id: "D", text: "為了專門捉弄班上的女同學，製造混亂" }
+        ],
+        correctId: "B",
+        explanation: "三人受到文學名著《三劍客》影響，希望結成同盟、行俠仗義，展現少年人的英雄氣概。"
+      },
+      {
+        id: "q2",
+        question: "在「三劍客」組合中，陳應達最突出的特點與角色分工是什麼？",
+        options: [
+          { id: "A", text: "體格最健壯，負責衝鋒陷陣打抱不平" },
+          { id: "B", text: "擅長模仿各種老師的聲音打電話" },
+          { id: "C", text: "頭腦冷靜、擅長科學分析，經常提出理性建議" },
+          { id: "D", text: "家境最富裕，負責提供所有活動經費" }
+        ],
+        correctId: "C",
+        explanation: "陳應達是班上的學霸，雖然體質較弱，但頭腦冷靜、講求邏輯分析，是團隊中的智囊。"
+      },
+      {
+        id: "q3",
+        question: "魯智勝在〈三劍客〉中的性格表現，下列哪一項最貼切？",
+        options: [
+          { id: "A", text: "表面愛面子、喜歡擺出英雄架勢，內心其實善良且重義氣" },
+          { id: "B", text: "陰險狡猾，經常在背後出賣賈里與陳應達" },
+          { id: "C", text: "極度自卑，從來不敢在同學面前大聲說話" },
+          { id: "D", text: "只對數學公式感興趣，對朋友的事漠不關心" }
+        ],
+        correctId: "A",
+        explanation: "魯智勝性格憨直、愛面子又愛賣弄，但只要朋友需要幫助，他總是第一個挺身而出。"
+      },
+      {
+        id: "q4",
+        question: "故事中賈里模仿祁老師低沉的牛津腔打電話，這反映出賈里怎樣的特點？",
+        options: [
+          { id: "A", text: "他想炫耀自己英文成績比祁老師更好" },
+          { id: "B", text: "他觀察力敏銳、機靈聰明，善於用巧妙點子解決難題" },
+          { id: "C", text: "他平時不尊重師長，故意惡作劇戲弄老師" },
+          { id: "D", text: "他想藉此機會向家長騙取零用錢" }
+        ],
+        correctId: "B",
+        explanation: "賈里觀察入微，能維妙維肖地模仿祁老師的語調，展現出他機智靈活、點子多多的性格。"
+      },
+      {
+        id: "q5",
+        question: "透過《男生賈里》之〈三劍客〉的故事，作者最想傳達什麼主題？",
+        options: [
+          { id: "A", text: "中學生應該只顧讀書，不要花時間交朋友" },
+          { id: "B", text: "真正的友誼與「劍客精神」不在於愛現威風，而在於互助、真誠與擔當" },
+          { id: "C", text: "只要學會模仿別人說話，就能解決人生所有問題" },
+          { id: "D", text: "性格不同的人絕對無法成為真正的好朋友" }
+        ],
+        correctId: "B",
+        explanation: "三位性格迥異的少年在磨合與經歷中明白：真正的「劍客精神」是真誠互助與勇敢擔當。"
+      }
+    ];
+
+    // ==================== 作答狀態紀錄 ====================
+    const state = {
+      t1Answer: null,
+      t1Correct: false,
+      currentClipIdx: 0,
+      t2Answers: [
+        { who: null, whoCorrect: false, trait: null, traitCorrect: false },
+        { who: null, whoCorrect: false, trait: null, traitCorrect: false },
+        { who: null, whoCorrect: false, trait: null, traitCorrect: false },
+        { who: null, whoCorrect: false, trait: null, traitCorrect: false }
+      ],
+      t3Answers: {},
+      reportGenerated: false
+    };
+
+    // ==================== Web Audio API 音效合成 ====================
+    let audioCtx = null;
+    function getAudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx && AC) audioCtx = new AC();
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playFeedbackTone(isCorrect) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        if (isCorrect) {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.25);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        }
+      } catch (e) {}
+    }
+
+    function playPhoneRingEffect() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc1.frequency.setValueAtTime(440, now);
+        osc2.frequency.setValueAtTime(480, now);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(ctx.destination);
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 0.4);
+        osc2.stop(now + 0.4);
+      } catch (e) {}
+    }
+
+    // ==================== 提示橫幅 ====================
+    function showToast(msg, icon = "ℹ️") {
+      document.getElementById("toastIcon").textContent = icon;
+      document.getElementById("toastMsg").textContent = msg;
+      const banner = document.getElementById("toastBanner");
+      banner.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(hideToast, 4000);
+    }
+
+    function hideToast() {
+      document.getElementById("toastBanner").classList.add("hidden");
+    }
+
+    // ==================== 分頁切換 ====================
+    function switchTaskTab(tabNum) {
+      [1, 2, 3].forEach(n => {
+        const sec = document.getElementById(`taskSection${n}`);
+        const btn = document.getElementById(`tabBtn${n}`);
+        if (n === tabNum) {
+          sec.classList.remove("hidden");
+          btn.className = "flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base transition-all bg-[#174568] text-white shadow-sm";
+        } else {
+          sec.classList.add("hidden");
+          btn.className = "flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base transition-all text-[#174568] hover:bg-white/60";
+        }
+      });
+    }
+
+    // ==================== 任務一邏輯 ====================
+    let t1Playing = false;
+    function playTask1Audio() {
+      const vis = document.getElementById("t1Visualizer");
+      const icon = document.getElementById("t1PlayIcon");
+      const label = document.getElementById("t1PlayLabel");
+
+      if (t1Playing) {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        t1Playing = false;
+        vis.classList.remove("playing");
+        icon.textContent = "▶";
+        label.textContent = "播放神秘語音";
+        return;
+      }
+
+      t1Playing = true;
+      vis.classList.add("playing");
+      icon.textContent = "⏹";
+      label.textContent = "正在播放語音...";
+      playPhoneRingEffect();
+
+      const line = "True friendship is not about showing off; it is about helping others with sincerity and responsibility.";
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(line);
+        utter.lang = "en-GB";
+        utter.pitch = 0.78;
+        utter.rate = 0.85;
+        const voices = window.speechSynthesis.getVoices();
+        const ukVoice = voices.find(v => v.lang.includes("en-GB") && (v.name.includes("Male") || v.name.includes("Daniel") || v.name.includes("Arthur"))) || voices.find(v => v.lang.includes("en-GB"));
+        if (ukVoice) utter.voice = ukVoice;
+        utter.onend = () => {
+          t1Playing = false;
+          vis.classList.remove("playing");
+          icon.textContent = "▶";
+          label.textContent = "再聽一次語音";
+        };
+        utter.onerror = () => {
+          t1Playing = false;
+          vis.classList.remove("playing");
+          icon.textContent = "▶";
+          label.textContent = "播放神秘語音";
+        };
+        setTimeout(() => window.speechSynthesis.speak(utter), 350);
+      } else {
+        setTimeout(() => {
+          t1Playing = false;
+          vis.classList.remove("playing");
+          icon.textContent = "▶";
+          label.textContent = "再聽一次語音";
+        }, 3800);
+      }
+    }
+
+    function toggleT1Transcript() {
+      const box = document.getElementById("t1TranscriptBox");
+      const btnText = document.getElementById("t1TranscriptBtnText");
+      if (box.classList.contains("hidden")) {
+        box.classList.remove("hidden");
+        btnText.textContent = "隱藏英文原文提示";
+      } else {
+        box.classList.add("hidden");
+        btnText.textContent = "顯示英文原文提示";
+      }
+    }
+
+    function renderTask1Options() {
+      const grid = document.getElementById("t1OptionsGrid");
+      grid.innerHTML = "";
+      task1Data.options.forEach(opt => {
+        const btn = document.createElement("button");
+        const locked = state.t1Answer !== null;
+        let cls = "text-left p-4 rounded-2xl border-2 transition-all flex items-center gap-3 ";
+        if (!locked) {
+          cls += "border-slate-200 bg-white hover:border-[#174568] hover:bg-[#FDF8EE]";
+        } else if (opt.id === task1Data.correctId) {
+          cls += "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold cursor-default";
+        } else if (opt.id === state.t1Answer) {
+          cls += "border-[#D9383A] bg-red-50 text-red-950 cursor-default";
+        } else {
+          cls += "border-slate-100 bg-slate-50/60 text-slate-400 cursor-default";
+        }
+        btn.className = cls;
+        btn.disabled = locked;
+        btn.onclick = () => handleTask1Answer(opt.id);
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-[#FDF8EE] border border-[#F3E5AB] text-[#174568] font-black flex items-center justify-center shrink-0">${opt.id}</span>
+          <span class="text-sm sm:text-base font-bold leading-snug">${opt.text}</span>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleTask1Answer(optId) {
+      if (state.t1Answer !== null) return;
+      state.t1Answer = optId;
+      state.t1Correct = optId === task1Data.correctId;
+      playFeedbackTone(state.t1Correct);
+      renderTask1Options();
+
+      const fb = document.getElementById("t1Feedback");
+      fb.classList.remove("hidden");
+      if (state.t1Correct) {
+        fb.className = "mt-4 p-4 rounded-2xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-sm sm:text-base animate-pop";
+        fb.innerHTML = `<strong>✅ 答對了！（+10 分）</strong> ${task1Data.explanation}`;
+      } else {
+        fb.className = "mt-4 p-4 rounded-2xl border border-red-300 bg-red-50 text-red-950 text-sm sm:text-base animate-shake";
+        fb.innerHTML = `<strong>❌ 已鎖定作答（正確答案：${task1Data.correctId}）</strong> ${task1Data.explanation}`;
+      }
+      updateAllProgressAndScores();
+    }
+
+    // ==================== 任務二邏輯（4 段語音 + 聽聲辨人 + 性格透視） ====================
+    let t2Playing = false;
+    function selectAudioClip(idx) {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      t2Playing = false;
+      document.getElementById("t2Visualizer").classList.remove("playing");
+      document.getElementById("t2PlayBtnText").textContent = "播放 AI 角色語音";
+
+      state.currentClipIdx = idx;
+      const clip = task2Clips[idx];
+
+      // 更新 4 個頁籤樣式
+      for (let i = 0; i < 4; i++) {
+        const tab = document.getElementById(`clipTab${i}`);
+        if (i === idx) {
+          tab.className = "clip-tab py-3 px-4 rounded-2xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-[#174568] text-white shadow-sm";
+        } else {
+          tab.className = "clip-tab py-3 px-4 rounded-2xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-white text-[#174568] border border-slate-200 hover:border-[#174568]";
+        }
+      }
+
+      document.getElementById("clipBadgeLabel").textContent = `AI 語音片段 ${idx + 1} / 4`;
+      document.getElementById("clipToneHint").textContent = `語氣特徵：${clip.toneHint}`;
+      document.getElementById("t2SubtitleText").textContent = clip.dialogue;
+      document.getElementById("t2SubtitleBox").classList.add("hidden");
+      document.getElementById("t2SubBtnText").textContent = "顯示對白字幕";
+
+      renderTask2SubQuestions();
+    }
+
+    function playTask2Clip() {
+      const vis = document.getElementById("t2Visualizer");
+      const btnText = document.getElementById("t2PlayBtnText");
+      const clip = task2Clips[state.currentClipIdx];
+
+      if (t2Playing) {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        t2Playing = false;
+        vis.classList.remove("playing");
+        btnText.textContent = "播放 AI 角色語音";
+        return;
+      }
+
+      t2Playing = true;
+      vis.classList.add("playing");
+      btnText.textContent = "正在播放對白...";
+
+      const cleanText = clip.dialogue.replace(/[「」『』]/g, "");
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = "zh-HK";
+        utter.pitch = clip.pitch;
+        utter.rate = clip.rate;
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice = voices.find(v => v.lang.includes("zh-HK")) || voices.find(v => v.lang.includes("zh-TW")) || voices.find(v => v.lang.startsWith("zh"));
+        if (zhVoice) utter.voice = zhVoice;
+        utter.onend = () => {
+          t2Playing = false;
+          vis.classList.remove("playing");
+          btnText.textContent = "再聽一次語音";
+        };
+        utter.onerror = () => {
+          t2Playing = false;
+          vis.classList.remove("playing");
+          btnText.textContent = "播放 AI 角色語音";
+        };
+        window.speechSynthesis.speak(utter);
+      } else {
+        setTimeout(() => {
+          t2Playing = false;
+          vis.classList.remove("playing");
+          btnText.textContent = "再聽一次語音";
+        }, 3200);
+      }
+    }
+
+    function toggleT2Subtitle() {
+      const box = document.getElementById("t2SubtitleBox");
+      const btnText = document.getElementById("t2SubBtnText");
+      if (box.classList.contains("hidden")) {
+        box.classList.remove("hidden");
+        btnText.textContent = "隱藏對白字幕";
+      } else {
+        box.classList.add("hidden");
+        btnText.textContent = "顯示對白字幕";
+      }
+    }
+
+    function renderTask2SubQuestions() {
+      const idx = state.currentClipIdx;
+      const clip = task2Clips[idx];
+      const ans = state.t2Answers[idx];
+
+      // 1. 渲染 ① 聽聲辨人（四位角色專屬卡通頭像）
+      const whoGrid = document.getElementById("t2WhoGrid");
+      whoGrid.innerHTML = "";
+      const whoLocked = ans.who !== null;
+
+      characterMeta.forEach(ch => {
+        const btn = document.createElement("button");
+        let cls = "text-left p-3.5 rounded-2xl border-2 transition-all flex items-center gap-3.5 ";
+        if (!whoLocked) {
+          cls += "border-slate-200 bg-white hover:border-[#174568] hover:bg-[#FDF8EE]";
+        } else if (ch.id === clip.correctChar) {
+          cls += "border-emerald-500 bg-emerald-50 text-emerald-950 cursor-default";
+        } else if (ch.id === ans.who) {
+          cls += "border-[#D9383A] bg-red-50 text-red-950 cursor-default";
+        } else {
+          cls += "border-slate-100 bg-slate-50/70 opacity-60 cursor-default";
+        }
+        btn.className = cls;
+        btn.disabled = whoLocked;
+        btn.onclick = () => handleTask2Who(ch.id);
+        btn.innerHTML = `
+          ${characterAvatars[ch.id]}
+          <div>
+            <div class="font-black text-base sm:text-lg text-[#174568]">${ch.name}</div>
+            <div class="text-xs font-bold text-slate-500">${ch.tag}</div>
+          </div>
+        `;
+        whoGrid.appendChild(btn);
+      });
+
+      const whoFb = document.getElementById("t2WhoFeedback");
+      if (!whoLocked) {
+        whoFb.classList.add("hidden");
+      } else {
+        whoFb.classList.remove("hidden");
+        const correctName = characterMeta.find(c => c.id === clip.correctChar).name;
+        if (ans.whoCorrect) {
+          whoFb.className = "mt-3 p-3.5 rounded-2xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-sm animate-pop";
+          whoFb.innerHTML = `<strong>✅ 辨認正確！（+5 分）</strong> ${clip.charExplanation}`;
+        } else {
+          whoFb.className = "mt-3 p-3.5 rounded-2xl border border-red-300 bg-red-50 text-red-950 text-sm animate-shake";
+          whoFb.innerHTML = `<strong>❌ 已鎖定作答（正確角色：${correctName}）</strong> ${clip.charExplanation}`;
+        }
+      }
+
+      // 2. 渲染 ② 性格特徵透視
+      const traitGrid = document.getElementById("t2TraitGrid");
+      traitGrid.innerHTML = "";
+      const traitLocked = ans.trait !== null;
+
+      clip.traits.forEach(tr => {
+        const btn = document.createElement("button");
+        let cls = "text-left p-3.5 rounded-2xl border-2 transition-all flex items-center gap-3 ";
+        if (!traitLocked) {
+          cls += "border-slate-200 bg-white hover:border-[#174568] hover:bg-[#FDF8EE]";
+        } else if (tr.id === clip.correctTrait) {
+          cls += "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold cursor-default";
+        } else if (tr.id === ans.trait) {
+          cls += "border-[#D9383A] bg-red-50 text-red-950 cursor-default";
+        } else {
+          cls += "border-slate-100 bg-slate-50/70 text-slate-400 cursor-default";
+        }
+        btn.className = cls;
+        btn.disabled = traitLocked;
+        btn.onclick = () => handleTask2Trait(tr.id);
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg bg-[#FDF8EE] border border-[#F3E5AB] text-[#174568] font-black text-xs flex items-center justify-center shrink-0">${tr.id}</span>
+          <span class="text-sm font-bold leading-snug">${tr.text}</span>
+        `;
+        traitGrid.appendChild(btn);
+      });
+
+      const traitFb = document.getElementById("t2TraitFeedback");
+      if (!traitLocked) {
+        traitFb.classList.add("hidden");
+      } else {
+        traitFb.classList.remove("hidden");
+        if (ans.traitCorrect) {
+          traitFb.className = "mt-3 p-3.5 rounded-2xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-sm animate-pop";
+          traitFb.innerHTML = `<strong>✅ 分析準確！（+5 分）</strong> ${clip.traitExplanation}`;
+        } else {
+          traitFb.className = "mt-3 p-3.5 rounded-2xl border border-red-300 bg-red-50 text-red-950 text-sm animate-shake";
+          traitFb.innerHTML = `<strong>❌ 已鎖定作答（正確答案：${clip.correctTrait}）</strong> ${clip.traitExplanation}`;
+        }
+      }
+    }
+
+    function handleTask2Who(charId) {
+      const idx = state.currentClipIdx;
+      const ans = state.t2Answers[idx];
+      if (ans.who !== null) return;
+      ans.who = charId;
+      ans.whoCorrect = charId === task2Clips[idx].correctChar;
+      playFeedbackTone(ans.whoCorrect);
+      renderTask2SubQuestions();
+      updateAllProgressAndScores();
+    }
+
+    function handleTask2Trait(traitId) {
+      const idx = state.currentClipIdx;
+      const ans = state.t2Answers[idx];
+      if (ans.trait !== null) return;
+      ans.trait = traitId;
+      ans.traitCorrect = traitId === task2Clips[idx].correctTrait;
+      playFeedbackTone(ans.traitCorrect);
+      renderTask2SubQuestions();
+      updateAllProgressAndScores();
+    }
+
+    // ==================== 任務三邏輯（5 題故事理解大挑戰） ====================
+    function renderTask3Questions() {
+      const container = document.getElementById("t3QuestionsContainer");
+      container.innerHTML = "";
+
+      task3Questions.forEach((q, qIndex) => {
+        const userAns = state.t3Answers[q.id] || null;
+        const locked = userAns !== null;
+
+        const card = document.createElement("div");
+        card.className = "bg-[#FDF8EE]/60 border border-[#F3E5AB] rounded-2xl p-5";
+
+        let optionsHtml = "";
+        q.options.forEach(opt => {
+          let cls = "text-left p-3.5 rounded-xl border-2 transition-all flex items-center gap-3 ";
+          if (!locked) {
+            cls += "border-slate-200 bg-white hover:border-[#174568] hover:bg-blue-50/40";
+          } else if (opt.id === q.correctId) {
+            cls += "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold cursor-default";
+          } else if (opt.id === userAns) {
+            cls += "border-[#D9383A] bg-red-50 text-red-950 cursor-default";
+          } else {
+            cls += "border-slate-100 bg-white/60 text-slate-400 cursor-default";
+          }
+
+          optionsHtml += `
+            <button
+              onclick="handleTask3Answer('${q.id}', '${opt.id}')"
+              ${locked ? "disabled" : ""}
+              class="${cls}"
+            >
+              <span class="w-7 h-7 rounded-lg bg-[#FDF8EE] border border-[#F3E5AB] text-[#174568] font-black text-xs flex items-center justify-center shrink-0">${opt.id}</span>
+              <span class="text-sm font-bold leading-snug">${opt.text}</span>
+            </button>
+          `;
+        });
+
+        let fbHtml = "";
+        if (locked) {
+          const isRight = userAns === q.correctId;
+          fbHtml = isRight
+            ? `<div class="mt-3 p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-sm"><strong>✅ 答對了！（+10 分）</strong> ${q.explanation}</div>`
+            : `<div class="mt-3 p-3.5 rounded-xl border border-red-300 bg-red-50 text-red-950 text-sm"><strong>❌ 已鎖定作答（正確答案：${q.correctId}）</strong> ${q.explanation}</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-start gap-2.5 mb-3.5">
+            <span class="w-7 h-7 rounded-full bg-[#174568] text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">${qIndex + 1}</span>
+            <h3 class="font-bold text-base text-[#174568] leading-snug">${q.question}</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            ${optionsHtml}
+          </div>
+          ${fbHtml}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function handleTask3Answer(qId, optId) {
+      if (state.t3Answers[qId]) return;
+      state.t3Answers[qId] = optId;
+      const qObj = task3Questions.find(q => q.id === qId);
+      playFeedbackTone(optId === qObj.correctId);
+      renderTask3Questions();
+      updateAllProgressAndScores();
+    }
+
+    // ==================== 進度與計分統計 ====================
+    function calculateScores() {
+      const t1Score = state.t1Correct ? 10 : 0;
+      let t2Score = 0;
+      state.t2Answers.forEach(a => {
+        if (a.whoCorrect) t2Score += 5;
+        if (a.traitCorrect) t2Score += 5;
+      });
+      let t3Score = 0;
+      task3Questions.forEach(q => {
+        if (state.t3Answers[q.id] === q.correctId) t3Score += 10;
+      });
+      return {
+        t1Score,
+        t2Score,
+        t3Score,
+        totalScore: t1Score + t2Score + t3Score
+      };
+    }
+
+    function getDetectiveRank(score) {
+      if (score >= 90) return { title: "🏆 首席神探", comment: "表現非常出色！你對「三劍客」的人物性格與故事細節瞭如指掌，期待你在課堂上分享更多精彩見解！" };
+      if (score >= 75) return { title: "🕵️‍♂️ 資深神探", comment: "成績十分優秀！你已經掌握了大部分故事線索與人物特點，上課時再留意細節就能更上一層樓！" };
+      if (score >= 60) return { title: "🔍 潛力神探", comment: "表現不錯！你已對〈三劍客〉有基本認識，建議再重溫答錯題目的解析，為課堂討論做好準備！" };
+      return { title: "📖 見習神探", comment: "繼續加油！建議課前再細讀〈三劍客〉課文，並重聽語音片段中的人物語氣，你一定會進步神速！" };
+    }
+
+    function updateAllProgressAndScores() {
+      const scores = calculateScores();
+      document.getElementById("t1ScoreBadge").textContent = `${scores.t1Score} / 10 分`;
+      document.getElementById("t2ScoreBadge").textContent = `${scores.t2Score} / 40 分`;
+      document.getElementById("t3ScoreBadge").textContent = `${scores.t3Score} / 50 分`;
+
+      // 更新任務二 4 個片段完成小勾
+      state.t2Answers.forEach((a, i) => {
+        const badge = document.getElementById(`clipCheck${i}`);
+        if (a.who !== null && a.trait !== null) {
+          badge.classList.remove("hidden");
+        }
+      });
+
+      const t1Done = state.t1Answer !== null;
+      const t2DoneCount = state.t2Answers.reduce((acc, a) => acc + (a.who !== null ? 1 : 0) + (a.trait !== null ? 1 : 0), 0);
+      const t2Done = t2DoneCount === 8;
+      const t3DoneCount = Object.keys(state.t3Answers).length;
+      const t3Done = t3DoneCount === 5;
+
+      const completedTasks = (t1Done ? 1 : 0) + (t2Done ? 1 : 0) + (t3Done ? 1 : 0);
+      const completedSubItems = (t1Done ? 1 : 0) + t2DoneCount + t3DoneCount;
+
+      document.getElementById("overallProgressText").textContent = `${completedTasks} / 3 已完成`;
+      document.getElementById("subProgressText").textContent = `已完成 ${completedSubItems} / 14 小題`;
+
+      if (t1Done) document.getElementById("navBadge1").classList.remove("hidden");
+      if (t2Done) document.getElementById("navBadge2").classList.remove("hidden");
+      if (t3Done) document.getElementById("navBadge3").classList.remove("hidden");
+
+      // 全部 14 小題完成後才顯示生成成績表按鈕
+      if (completedSubItems === 14) {
+        document.getElementById("reportUnlockContainer").classList.remove("hidden");
+      }
+    }
+
+    // ==================== 生成【課前預習成績表】並自動同步至 Google 試算表 ====================
+    async function generatePrelessonReport() {
+      const cls = document.getElementById("studentClass").value;
+      const no = document.getElementById("studentNo").value;
+      const name = document.getElementById("studentName").value.trim();
+
+      if (!cls || !no || !name) {
+        showToast("請先在頁面上方「📝 學生資料」填妥班別、學號及姓名！", "⚠️");
+        document.getElementById("studentClass").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const scores = calculateScores();
+      const rank = getDetectiveRank(scores.totalScore);
+      const nowStr = new Date().toLocaleString("zh-HK", { hour12: false });
+
+      document.getElementById("reportStudentInfo").textContent = `${cls} 班 • ${no} 號 • ${name}`;
+      document.getElementById("reportTimestamp").textContent = `提交時間：${nowStr}`;
+      document.getElementById("reportTotalScore").textContent = `${scores.totalScore} 分`;
+      document.getElementById("reportRankBadge").textContent = rank.title;
+      document.getElementById("reportT1Score").textContent = `${scores.t1Score} / 10 分`;
+      document.getElementById("reportT2Score").textContent = `${scores.t2Score} / 40 分`;
+      document.getElementById("reportT3Score").textContent = `${scores.t3Score} / 50 分`;
+      document.getElementById("reportTeacherComment").textContent = `🌟 神探評語：${rank.comment}`;
+
+      const card = document.getElementById("finalReportCard");
+      card.classList.remove("hidden");
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      // 整理 10 項核心題目得分明細（T1, T2_1~4, T3_1~5）
+      const payload = {
+        timestamp: nowStr,
+        className: cls,
+        studentNo: no,
+        studentName: name,
+        totalScore: scores.totalScore,
+        rankTitle: rank.title,
+        t1Score: scores.t1Score,
+        t2Score: scores.t2Score,
+        t3Score: scores.t3Score,
+        details: {
+          t1: state.t1Correct ? 10 : 0,
+          t2_1: (state.t2Answers[0].whoCorrect ? 5 : 0) + (state.t2Answers[0].traitCorrect ? 5 : 0),
+          t2_2: (state.t2Answers[1].whoCorrect ? 5 : 0) + (state.t2Answers[1].traitCorrect ? 5 : 0),
+          t2_3: (state.t2Answers[2].whoCorrect ? 5 : 0) + (state.t2Answers[2].traitCorrect ? 5 : 0),
+          t2_4: (state.t2Answers[3].whoCorrect ? 5 : 0) + (state.t2Answers[3].traitCorrect ? 5 : 0),
+          t3_1: state.t3Answers.q1 === "B" ? 10 : 0,
+          t3_2: state.t3Answers.q2 === "C" ? 10 : 0,
+          t3_3: state.t3Answers.q3 === "A" ? 10 : 0,
+          t3_4: state.t3Answers.q4 === "B" ? 10 : 0,
+          t3_5: state.t3Answers.q5 === "B" ? 10 : 0
+        }
+      };
+
+      saveRecordToLocal(payload);
+
+      const syncBadge = document.getElementById("cloudSyncStatusBadge");
+      if (GOOGLE_SHEETS_WEBAPP_URL && GOOGLE_SHEETS_WEBAPP_URL.trim() !== "") {
+        syncBadge.textContent = "⏳ 正在同步至雲端試算表...";
+        try {
+          await fetch(GOOGLE_SHEETS_WEBAPP_URL.trim(), {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          syncBadge.textContent = "☁️ 成績已自動同步至 Google 試算表";
+          showToast("成績表已生成並同步至老師的 Google 試算表！", "🎉");
+        } catch (err) {
+          syncBadge.textContent = "💾 已儲存本機（雲端連線稍後重試）";
+        }
+      } else {
+        syncBadge.textContent = "💾 成績表已生成並儲存";
+        showToast("已成功生成【課前預習成績表】！", "🎉");
+      }
+    }
+
+    function saveRecordToLocal(record) {
+      try {
+        const list = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || "[]");
+        const idx = list.findIndex(r => r.className === record.className && r.studentNo === record.studentNo && r.studentName === record.studentName);
+        if (idx >= 0) list[idx] = record;
+        else list.push(record);
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    // ==================== 教師後台邏輯 ====================
+    let cachedTeacherRecords = [];
+
+    function openTeacherModal() {
+      document.getElementById("teacherPwdInput").value = "";
+      document.getElementById("teacherPwdError").classList.add("hidden");
+      document.getElementById("teacherLoginModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("teacherPwdInput").focus(), 100);
+    }
+
+    function closeTeacherLogin() {
+      document.getElementById("teacherLoginModal").classList.add("hidden");
+    }
+
+    function verifyTeacherPwd() {
+      const val = document.getElementById("teacherPwdInput").value;
+      if (val === TEACHER_PASSCODE) {
+        closeTeacherLogin();
+        document.getElementById("teacherDashboardModal").classList.remove("hidden");
+        refreshTeacherData();
+      } else {
+        document.getElementById("teacherPwdError").classList.remove("hidden");
+      }
+    }
+
+    function closeTeacherDashboard() {
+      document.getElementById("teacherDashboardModal").classList.add("hidden");
+    }
+
+    async function refreshTeacherData() {
+      const localList = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || "[]");
+      const infoEl = document.getElementById("teacherCloudInfo");
+
+      if (GOOGLE_SHEETS_WEBAPP_URL && GOOGLE_SHEETS_WEBAPP_URL.trim() !== "") {
+        infoEl.textContent = "⏳ 正在從 Google 試算表讀取最新全班數據...";
+        try {
+          const res = await fetch(GOOGLE_SHEETS_WEBAPP_URL.trim());
+          const json = await res.json();
+          if (json && Array.isArray(json.records)) {
+            const merged = [...json.records];
+            localList.forEach(lr => {
+              if (!merged.some(cr => cr.className === lr.className && cr.studentNo === lr.studentNo && cr.studentName === lr.studentName)) {
+                merged.push(lr);
+              }
+            });
+            cachedTeacherRecords = merged;
+            infoEl.textContent = `☁️ 已連線 Google 試算表（共讀取 ${cachedTeacherRecords.length} 筆紀錄）`;
+            renderTeacherDashboard();
+            return;
+          }
+        } catch (err) {
+          infoEl.textContent = "⚠️ 雲端讀取失敗，目前顯示本機紀錄";
+        }
+      } else {
+        infoEl.textContent = "💾 資料來源：本機儲存紀錄";
+      }
+
+      cachedTeacherRecords = localList;
+      renderTeacherDashboard();
+    }
+
+    function renderTeacherDashboard() {
+      const filterCls = document.getElementById("teacherClassFilter").value;
+      const list = filterCls === "ALL"
+        ? cachedTeacherRecords
+        : cachedTeacherRecords.filter(r => r.className === filterCls);
+
+      const total = list.length;
+      const avg = total ? Math.round(list.reduce((s, r) => s + Number(r.totalScore || 0), 0) / total) : 0;
+      const topCount = list.filter(r => Number(r.totalScore || 0) >= 90).length;
+      const lowCount = list.filter(r => Number(r.totalScore || 0) < 60).length;
+
+      document.getElementById("statTotalStudents").textContent = `${total} 人`;
+      document.getElementById("statAvgScore").textContent = `${avg} 分`;
+      document.getElementById("statTopDetectives").textContent = `${topCount} 人`;
+      document.getElementById("statNeedHelp").textContent = `${lowCount} 人`;
+
+      // 10 項題目答對率長條圖
+      const qLabels = [
+        { key: "t1", name: "任務一：神秘牛津腔來電" },
+        { key: "t2_1", name: "任務二(1)：語音片段一（賈里）" },
+        { key: "t2_2", name: "任務二(2)：語音片段二（陳應達）" },
+        { key: "t2_3", name: "任務二(3)：語音片段三（魯智勝）" },
+        { key: "t2_4", name: "任務二(4)：語音片段四（祁老師）" },
+        { key: "t3_1", name: "任務三(1)：組成三劍客的初衷" },
+        { key: "t3_2", name: "任務三(2)：陳應達的角色分工" },
+        { key: "t3_3", name: "任務三(3)：魯智勝的性格表現" },
+        { key: "t3_4", name: "任務三(4)：賈里模仿語調的特點" },
+        { key: "t3_5", name: "任務三(5)：故事主題與劍客精神" }
+      ];
+
+      const barsContainer = document.getElementById("accuracyBarsContainer");
+      barsContainer.innerHTML = "";
+      qLabels.forEach(item => {
+        let rate = 0;
+        if (total > 0) {
+          const sumScore = list.reduce((acc, r) => acc + (r.details && r.details[item.key] ? Number(r.details[item.key]) : 0), 0);
+          rate = Math.round((sumScore / (total * 10)) * 100);
+        }
+        const isWarning = total > 0 && rate < 60;
+        const barColor = isWarning ? "bg-[#D9383A]" : "bg-[#174568]";
+        const textColor = isWarning ? "text-[#D9383A] font-black" : "text-slate-700 font-bold";
+
+        barsContainer.innerHTML += `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="${textColor}">${isWarning ? "🚨 " : ""}${item.name}</span>
+              <span class="${textColor}">${rate}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="${barColor} h-full rounded-full transition-all" style="width: ${rate}%"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      // 明細表
+      const tbody = document.getElementById("teacherTableBody");
+      if (total === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400 font-bold">暫無學生提交紀錄</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(r => `
+        <tr class="hover:bg-[#FDF8EE]/60">
+          <td class="py-3 px-4 font-bold">${r.className}</td>
+          <td class="py-3 px-4">${r.studentNo}</td>
+          <td class="py-3 px-4 font-bold text-[#174568]">${r.studentName}</td>
+          <td class="py-3 px-4">${r.t1Score} / 10</td>
+          <td class="py-3 px-4">${r.t2Score} / 40</td>
+          <td class="py-3 px-4">${r.t3Score} / 50</td>
+          <td class="py-3 px-4 font-black text-[#D9383A]">${r.totalScore} 分</td>
+          <td class="py-3 px-4 font-bold">${r.rankTitle || getDetectiveRank(r.totalScore).title}</td>
+          <td class="py-3 px-4 text-xs text-slate-500">${r.timestamp || ""}</td>
+        </tr>
+      `).join("");
+    }
+
+    function exportRecordsCSV() {
+      if (!cachedTeacherRecords.length) {
+        showToast("目前沒有可匯出的成績紀錄", "ℹ️");
+        return;
+      }
+      const headers = ["班別", "學號", "姓名", "任務一", "任務二", "任務三", "總分", "神探評級", "提交時間"];
+      const rows = cachedTeacherRecords.map(r => [
+        r.className, r.studentNo, r.studentName, r.t1Score, r.t2Score, r.t3Score, r.totalScore, r.rankTitle, r.timestamp
+      ]);
+      const csvContent = "\uFEFF" + [headers, ...rows].map(e => e.join(",")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "男生賈里_三劍客_預習成績表.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearLocalRecords() {
+      localStorage.removeItem(LOCAL_STORAGE_KEY);
+      refreshTeacherData();
+      showToast("已清除本機測試紀錄", "🗑️");
+    }
+
+    // ==================== 初始化 ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      // 填充學號 1 - 33
+      const noSelect = document.getElementById("studentNo");
+      for (let i = 1; i <= 33; i++) {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = `${i} 號`;
+        noSelect.appendChild(opt);
+      }
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+
+      renderTask1Options();
+      selectAudioClip(0);
+      renderTask3Questions();
+      updateAllProgressAndScores();
+    });
+  </script>
+</body>
+</html>
